@@ -11,90 +11,43 @@ console.log("Hello from src/main.ts");
 
 
 // Crear matriz para cinema de 8x10  La función crearSala() inicializa todos los asientos en 0.
-function crearSala(): number[][] {
+const filas=8;
+const   columnas=10;
+
+function crearSala(filas: number, columnas: number): number[][] {
     const sala: number[][] = [];
-
-    for (let fila = 0; fila < 8; fila++) {
-        sala[fila] = [];
-
-        for (let columna = 0; columna < 10; columna++) {
-            sala[fila][columna] = 0; // 0 = disponible
+    for (let i = 0; i < 8; i++) {
+        const filas: number[] = [];
+        for (let j = 0; j < 10; j++) {
+          filas.push(0); // 0 = disponible
         }
+        sala.push(filas);
     }
 
     return sala;
 }
 
-//Crear Reserva Asientos.
-function estadoAsiento(
-    sala: number[][],
-    fila: number,
-    columna: number
-): boolean {
+//Crear Asitos en Filas y Columnas.
+function imprimirSala(matriz: number[][]): void {
+  console.log("Mapa de asientos (X = ocupado, L = libre)");
 
-    if (sala[fila][columna] === 0) {
-        sala[fila][columna] = 1;
-        return true;
+  // Encabezado de columnas
+  let encabezado = "   ";
+  for (let col = 0; col < matriz[0].length; col++) {
+    encabezado += String(col + 1).padStart(2, " ") + " ";
+  }
+  console.log(encabezado);
+
+  // Imprimir cada fila con su número
+  for (let fila = 0; fila < matriz.length; fila++) {
+    let linea = String(fila + 1).padStart(2, " ") + " ";
+    for (let col = 0; col < matriz[fila].length; col++) {
+      const asiento = matriz[fila][col] === 1 ? "X" : "L";
+      linea += ` ${asiento} `;
     }
-
-    return false;
+    console.log(linea);
+  }
 }
-
-// Funcion muestra la sala.
-function mostrarSala(sala: number[][]): void {
-
-    // Encabezado de columnas
-    let encabezado: string = "     ";
-
-    for (let columna = 0; columna < sala[0].length; columna++) {
-        encabezado += columna + " ";
-    }
-
-    console.log(encabezado);
-
-    // Mostrar filas
-    for (let fila = 0; fila < sala.length; fila++) {
-
-        let linea: string = fila + " -> ";
-
-        for (let columna = 0; columna < sala[fila].length; columna++) {
-
-            if (sala[fila][columna] === 1) {
-                linea += "X ";
-            } else {
-                linea += "L ";
-            }
-        }
-
-        console.log(linea);
-    }
-}
-
-// Funcion Reserva de Asientos.
-function reservarAsiento(
-    sala: number[][],
-    fila: number,
-    columna: number
-): string {
-
-    if (sala[fila][columna] === 0) {
-        sala[fila][columna] = 1;
-        return `Asiento (${fila}, ${columna}) reservado correctamente.`;
-    }
-
-    return `Error: el asiento (${fila}, ${columna}) ya está ocupado.`;
-}
-
-// Llamadas de Consola 
-const sala = crearSala();
-
-console.log(reservarAsiento(sala, 2, 5));
-console.log(reservarAsiento(sala, 2, 5));
-
-mostrarSala(sala);
-
-
-
 
 
 export {};

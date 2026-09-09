@@ -10,48 +10,16 @@ if (typeof document !== "undefined") {
 }
 console.log("Hello from src/main.ts");
 // Crear matriz para cinema de 8x10  La función crearSala() inicializa todos los asientos en 0.
-function crearSala() {
+var filas = 8;
+var columnas = 10;
+function crearSala(filas, columnas) {
     var sala = [];
-    for (var fila = 0; fila < 8; fila++) {
-        sala[fila] = [];
-        for (var columna = 0; columna < 10; columna++) {
-            sala[fila][columna] = 0; // 0 = disponible
+    for (var i = 0; i < 8; i++) {
+        var filas_1 = [];
+        for (var j = 0; j < 10; j++) {
+            filas_1.push(0); // 0 = disponible
         }
+        sala.push(filas_1);
     }
     return sala;
 }
-//Crear Reserva Asientos.
-function reservarAsiento(sala, fila, columna) {
-    if (sala[fila][columna] === 0) {
-        sala[fila][columna] = 1;
-        return true;
-    }
-    return false;
-}
-// Funcion muestra la sala.
-function mostrarSala(sala) {
-    for (var fila = 0; fila < sala.length; fila++) {
-        var linea = "";
-        for (var columna = 0; columna < sala[fila].length; columna++) {
-            if (sala[fila][columna] === 0) {
-                linea += "L ";
-            }
-            else {
-                linea += "X ";
-            }
-        }
-        console.log(linea);
-    }
-}
-// Llamadas de Consola 
-var sala = crearSala();
-console.log("Antes de reservar:");
-console.log(sala[2][5]);
-var reservaExitosa = reservarAsiento(sala, 2, 5);
-console.log("Reserva realizada:", reservaExitosa);
-console.log("Después de reservar:");
-console.log(sala[2][5]);
-reservarAsiento(sala, 0, 0);
-reservarAsiento(sala, 2, 5);
-reservarAsiento(sala, 7, 9);
-mostrarSala(sala);
